@@ -1,2 +1,0 @@
-# AmartyaDas
-MY PORTFOLIO
