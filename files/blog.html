@@ -1,0 +1,212 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Blog — Amartya Das</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600;700&family=IBM+Plex+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<div class="rail" aria-hidden="true">
+  <div class="rail-line"></div>
+  <div class="packet" style="animation-delay:0s;"></div>
+  <div class="packet" style="animation-delay:2.3s;"></div>
+  <div class="packet" style="animation-delay:4.6s;"></div>
+</div>
+
+<header>
+  <nav>
+    <a href="index.html" class="brand"><span class="dot"></span>AMARTYA&nbsp;DAS</a>
+    <div class="navlinks">
+      <a href="index.html#about" data-hop="01">about</a>
+      <a href="index.html#skills" data-hop="02">skills</a>
+      <a href="index.html#certs" data-hop="03">certs</a>
+      <a href="index.html#project" data-hop="04">project</a>
+      <a href="blog.html" data-hop="05" style="color:var(--teal);">blog</a>
+      <a href="index.html#contact" data-hop="06">contact</a>
+    </div>
+  </nav>
+</header>
+<div class="progress" id="progress"></div>
+
+<main class="wrap">
+
+  <section class="hero" style="padding-top:64px;">
+    <div class="section-inner">
+      <div class="kicker">$ <span class="typed" id="typed"></span><span class="cursor"></span></div>
+      <h1 style="font-size:clamp(36px,6vw,58px);">Field Notes<br><span>from the lab bench</span></h1>
+      <p class="role">Short write-ups on networking and security topics as I work through them — protocols, tools, and the odd project post-mortem.</p>
+      <div class="blog-hero-line">3 entries logged · sorted <b>newest first</b></div>
+    </div>
+  </section>
+
+  <section id="posts">
+    <div class="section-inner">
+      <div class="eyebrow"><span class="ip">10.0.0.9</span>log entries</div>
+
+      <div class="post-list reveal">
+
+        <div class="post">
+          <div class="post-head" data-target="p1">
+            <div class="post-head-left">
+              <span class="post-idx">001</span>
+              <div class="post-title-wrap">
+                <h3>Building a Phishing Simulation Platform: What I Learned</h3>
+                <div class="post-meta"><span>2026</span><span class="tag-sm">#security</span><span class="tag-sm">#flask</span></div>
+              </div>
+            </div>
+            <span class="post-chevron">›</span>
+          </div>
+          <div class="post-body" id="p1">
+            <div class="post-body-inner">
+              <p>For one of my applied security projects, I built a small <strong>Flask-based platform</strong> to simulate phishing scenarios for cybersecurity awareness training. The goal wasn't to build anything malicious — it was to understand the mechanics attackers rely on, so the defensive side makes more sense.</p>
+              <p>The platform hosts demonstration login pages on a local server and logs every interaction, so a training session can be reviewed afterward: who clicked, what they entered, and when. That logging layer turned out to be the most instructive part of the whole build — it's one thing to know phishing works, and another to watch the log fill up in real time.</p>
+              <p>On the networking side, I set up <code>port forwarding</code> and <code>URL routing</code> so the demo pages were reachable beyond localhost, plus local network configuration to keep the whole thing contained to a controlled environment.</p>
+              <ul>
+                <li>Stack: Flask, Python, local server hosting</li>
+                <li>Networking: port forwarding, URL routing, local config</li>
+                <li>Takeaway: awareness training lands harder when people see the mechanism, not just the warning</li>
+              </ul>
+            </div>
+          </div>
+        </div>
+
+        <div class="post">
+          <div class="post-head" data-target="p2">
+            <div class="post-head-left">
+              <span class="post-idx">002</span>
+              <div class="post-title-wrap">
+                <h3>OSPF vs EIGRP: Picking a Routing Protocol</h3>
+                <div class="post-meta"><span>2026</span><span class="tag-sm">#routing</span><span class="tag-sm">#ccna-track</span></div>
+              </div>
+            </div>
+            <span class="post-chevron">›</span>
+          </div>
+          <div class="post-body" id="p2">
+            <div class="post-body-inner">
+              <p><strong>OSPF</strong> is a link-state, open-standard protocol — every router builds a full map of the network topology and calculates the shortest path with Dijkstra's algorithm. It's vendor-neutral, which makes it the default choice in mixed-vendor environments.</p>
+              <p><strong>EIGRP</strong> is Cisco's advanced distance-vector protocol. It converges fast, supports unequal-cost load balancing out of the box, and is generally easier to configure — but historically it was Cisco-only, which matters the moment your network isn't all-Cisco.</p>
+              <p>In lab work with Packet Tracer and GNS3, the practical difference shows up fastest in convergence time and configuration overhead. EIGRP tends to feel quicker to stand up; OSPF rewards the extra setup with portability and a well-documented standard.</p>
+              <ul>
+                <li>Choose OSPF for multi-vendor networks or when the standard matters</li>
+                <li>Choose EIGRP for all-Cisco environments where fast convergence is the priority</li>
+              </ul>
+            </div>
+          </div>
+        </div>
+
+        <div class="post">
+          <div class="post-head" data-target="p3">
+            <div class="post-head-left">
+              <span class="post-idx">003</span>
+              <div class="post-title-wrap">
+                <h3>Getting Started with Wireshark for Packet Analysis</h3>
+                <div class="post-meta"><span>2026</span><span class="tag-sm">#wireshark</span><span class="tag-sm">#fundamentals</span></div>
+              </div>
+            </div>
+            <span class="post-chevron">›</span>
+          </div>
+          <div class="post-body" id="p3">
+            <div class="post-body-inner">
+              <p>Wireshark is usually the first real tool that makes networking feel tangible — instead of reading about the TCP handshake, you watch <code>SYN</code>, <code>SYN-ACK</code>, and <code>ACK</code> land in the capture window in real time.</p>
+              <p>A few habits that made captures easier to read early on: filter aggressively (<code>ip.addr == x.x.x.x</code>, <code>tcp.port == 443</code>) instead of scrolling through everything, follow a TCP stream to see a conversation as a whole rather than packet-by-packet, and always capture on the right interface — an obvious point, but an easy one to get wrong on a multi-adapter machine.</p>
+              <p>Pairing Wireshark with Cisco Packet Tracer or GNS3 labs is a good way to close the loop: build a topology, generate traffic, then capture and confirm the traffic is actually doing what the topology says it should.</p>
+              <ul>
+                <li>Start with display filters before touching capture filters</li>
+                <li>Use "Follow &gt; TCP Stream" to read a conversation, not just packets</li>
+                <li>Cross-check lab topology behavior against the actual capture</li>
+              </ul>
+            </div>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <section id="contact" style="margin-bottom:20px;">
+    <div class="section-inner">
+      <div class="contact-cta reveal">
+        <h2 style="font-size:22px;">More entries coming as I go.</h2>
+        <p style="margin-bottom:20px;">Have a topic you'd want covered, or a role you think I'd be a fit for?</p>
+        <div class="cta-row" style="margin-top:0;">
+          <a class="btn" href="mailto:amartyadas254@gmail.com">amartyadas254@gmail.com</a>
+          <a class="btn ghost" href="index.html">back to portfolio</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <footer>
+    <span>© 2026 Amartya Das</span>
+    <span>log --tail 3</span>
+  </footer>
+</main>
+
+<script>
+  const observer = new IntersectionObserver((entries)=>{
+    entries.forEach(e=>{ if(e.isIntersecting){ e.target.classList.add('in'); observer.unobserve(e.target);} });
+  }, {threshold:.1});
+  document.querySelectorAll('.reveal').forEach(el=>observer.observe(el));
+
+  const bar = document.getElementById('progress');
+  const setProgress = ()=>{
+    const h = document.documentElement;
+    const pct = (h.scrollTop) / (h.scrollHeight - h.clientHeight) * 100;
+    if(bar) bar.style.width = pct + '%';
+  };
+  document.addEventListener('scroll', setProgress, {passive:true});
+  setProgress();
+
+  const lines = ['cat blog/*.md', 'grep -r "learned" ./notes'];
+  const typedEl = document.getElementById('typed');
+  const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  if(typedEl && !reduceMotion){
+    let li = 0, ci = 0, deleting = false;
+    const tick = ()=>{
+      const full = lines[li];
+      if(!deleting){
+        ci++;
+        typedEl.textContent = full.slice(0, ci);
+        if(ci === full.length){ deleting = true; setTimeout(tick, 1400); return; }
+      } else {
+        ci--;
+        typedEl.textContent = full.slice(0, ci);
+        if(ci === 0){ deleting = false; li = (li+1) % lines.length; }
+      }
+      setTimeout(tick, deleting ? 35 : 65);
+    };
+    tick();
+  } else if (typedEl){
+    typedEl.textContent = lines[0];
+  }
+
+  // accordion posts
+  document.querySelectorAll('.post-head').forEach(head=>{
+    head.addEventListener('click', ()=>{
+      const post = head.closest('.post');
+      const body = document.getElementById(head.dataset.target);
+      const isOpen = post.classList.contains('open');
+      document.querySelectorAll('.post.open').forEach(p=>{
+        if(p !== post){
+          p.classList.remove('open');
+          p.querySelector('.post-body').style.maxHeight = null;
+        }
+      });
+      if(isOpen){
+        post.classList.remove('open');
+        body.style.maxHeight = null;
+      } else {
+        post.classList.add('open');
+        body.style.maxHeight = body.scrollHeight + 'px';
+      }
+    });
+  });
+</script>
+
+</body>
+</html>
